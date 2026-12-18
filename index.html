@@ -260,7 +260,7 @@ html[lang=ja] body,html[lang=zh] body{font-family:"Alegreya","Hiragino Mincho Pr
 <a class="startb" id="startb" href="#ep-intro">✦ Commencer par l'introduction</a>
 <div class="tiers" id="tiers"></div>
 <p class="eleg"><span><i class="lg n"></i>Nouveau</span><span><i class="lg s"></i>Consulté</span><span><i class="lg d"></i>Terminé (quiz complété)</span><span><i class="lg o"></i>Bientôt disponible</span></p><p class="cnt" id="cntx"></p>
-<div class="links"><a href="https://itqan4all.com/coran/" target="_blank" rel="noopener">Le Noble Coran (114 sourates)</a><a href="https://itqan4all.com/sira/" target="_blank" rel="noopener">La sîra <span class="saw">ﷺ</span></a><a href="https://play.google.com/apps/testing/app.itqane.faraid" target="_blank" rel="noopener">L'application Itqân</a><button type="button" id="mintro">Revoir l'entrée</button></div>
+<div class="links"><a href="https://itqan4all.com/coran/" target="_blank" rel="noopener">Le Noble Coran (114 sourates)</a><a href="https://itqan4all.com/sira/" target="_blank" rel="noopener">La sîra <span class="saw">ﷺ</span></a><a href="https://play.google.com/apps/testing/app.itqane.faraid" target="_blank" rel="noopener">L'application Itqân al-Farâ'id</a><button type="button" id="mintro">Revoir l'entrée</button></div>
 </div></div>
 <div id="intro"><div><div class="k saw">أَثْلَاثُ القُرْآنِ</div><h2>Les trois tiers du Coran</h2><p>« Qul huwa Llâhu ahad équivaut au tiers du Coran. » Les savants l'expliquent ainsi : le Coran parle de l'unicité d'Allah &#xFDFF;, des récits des peuples anciens et des règles. Entrez dans chacun de ces trois tiers, sujet par sujet, histoire par histoire.</p><button id="go" type="button">Entrer</button></div></div>
 <script src="data.js"></script>
@@ -299,7 +299,7 @@ function sceneHtml(sc){let h=`<h2>${E(sc.t)}</h2>`;if(sc.ghayb)h+=`<p class="gha
  if(sc.kind==='quiz')h+=sc.q.map((x,k)=>`<div class="qz"><p><b>${k+1}. ${E(x.q)}</b></p><div class="qc" data-ok="${x.a}">${x.o.map((o,j)=>`<button type="button" data-j="${j}">${E(o)}</button>`).join('')}</div><p class="ex" hidden>${E(x.e)}</p></div>`).join('')+'<p class="score"></p>';
  if(sc.kind==='nextch'){const L=[];D.tiers.forEach(t=>t.groups.forEach(g=>g.items.forEach(i=>L.push([t.id,i]))));const k=L.findIndex(x=>x[1].id===EP);const nx=k>=0?L.slice(k+1).concat(L.slice(0,k)).find(x=>x[0]===L[k][0]):null;
   if(nx)h+=`<div class="btnrow">${nx[1].ready?`<a href="#ep-${nx[1].id}">Chapitre suivant : ${E(nx[1].t)}</a>`:`<a class="off" aria-disabled="true">${E(nx[1].t)} · bientôt disponible</a>`}</div>`}
- if(sc.kind==='nextch')h+=`<div class="btnrow"><a href="https://play.google.com/apps/testing/app.itqane.faraid" target="_blank" rel="noopener">L'application Itqân</a><button type="button" data-menu>Les trois tiers</button><a href="${CORAN}" target="_blank" rel="noopener">Le Noble Coran</a></div>`;
+ if(sc.kind==='nextch')h+=`<div class="btnrow"><a href="https://play.google.com/apps/testing/app.itqane.faraid" target="_blank" rel="noopener">L'application Itqân al-Farâ'id</a><button type="button" data-menu>Les trois tiers</button><a href="${CORAN}" target="_blank" rel="noopener">Le Noble Coran</a></div>`;
  if(sc.kind==='endintro')h+=`<div class="btnrow"><a href="#ep-ad">Lire le modèle : 'Âd et Hûd ﵇</a><button type="button" data-menu>Les trois tiers</button></div>`;
  return h+refs(sc.src)}
 function show(k,auto){clearTimeout(autoT);closeScroll();cur=Math.max(0,Math.min(S.length-1,k));const s=S[cur];setBg(s.img);
