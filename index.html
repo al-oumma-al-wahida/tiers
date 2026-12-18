@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><script src="itqan4all.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les trois tiers du Coran</title>
+<meta name="claude:search" content="Site immersif « Les trois tiers du Coran » : l'unicité d'Allah &#xFDFF;, les récits des peuples anciens et les règles. Chaque histoire (par exemple 'Âd et Hûd) rassemble tous les versets de toutes les sourates et les hadiths authentiques, avec l'époque, ce qui est sûr et ce qui ne l'est pas, les leçons et un quiz.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+
+:root{--ink:#3a2412;--gold:#d9b25a;--tc:#8A5A14;--mk:#8A5A14;--md:#0e5a3a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#0d0a06;color:#f5ead2;font-family:"Alegreya","Scheherazade New",Georgia,serif}
+button{font:inherit}
+.q{font-family:"Hafs","Scheherazade New",serif;direction:rtl}
+.saw{font-family:"Scheherazade New",Amiri,serif}
+#stage{position:fixed;inset:0;overflow:hidden}
+.bg{position:absolute;inset:-4%;opacity:0;transition:opacity 1.6s ease;will-change:transform,opacity}
+.bg.on{opacity:1}
+.bg img{width:100%;height:100%;object-fit:cover;display:block;animation:kb 32s ease-in-out infinite alternate}
+.bg.k1 img{animation-name:kb1}.bg.k2 img{animation-name:kb2}.bg.k3 img{animation-name:kb3}
+@keyframes kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.14) translate(-2%,-1.5%)}}
+@keyframes kb1{from{transform:scale(1.12) translate(2%,1%)}to{transform:scale(1.02) translate(-1%,0)}}
+@keyframes kb2{from{transform:scale(1.03) translate(-2%,1%)}to{transform:scale(1.15) translate(2%,-1%)}}
+@keyframes kb3{from{transform:scale(1.15) translate(0,-2%)}to{transform:scale(1.04) translate(0,1%)}}
+@media (prefers-reduced-motion:reduce){.bg img{animation:none}}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(10,6,2,.55) 100%),linear-gradient(180deg,rgba(10,6,2,.55) 0,transparent 18%,transparent 60%,rgba(10,6,2,.78) 100%)}
+#dust{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen}
+#ldr{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0d0a06;color:#e9c46a;font:italic 18px "Alegreya","Scheherazade New",serif;transition:opacity .6s;pointer-events:none}#ldr.off{opacity:0}#ldr i{width:46px;height:46px;border-radius:50%;border:3px solid rgba(233,196,106,.25);border-top-color:#e9c46a;animation:ldr 1s linear infinite}@keyframes ldr{to{transform:rotate(360deg)}}
+#top{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:14px;padding:16px 26px;z-index:7;font-size:15px}
+#top button,#top a{color:#f5ead2;text-decoration:none;background:rgba(20,12,4,.45);border:1px solid rgba(245,234,210,.35);border-radius:20px;padding:7px 16px;cursor:pointer;backdrop-filter:blur(4px)}
+#top button:hover,#top a:hover{background:rgba(176,138,46,.7)}
+#top .t{flex:1;text-align:center;font:600 17px "Almendra","Alegreya","Scheherazade New",serif;letter-spacing:.04em;text-shadow:0 2px 8px #000;opacity:.9}
+#cap{position:fixed;left:6vw;bottom:23vh;max-width:min(64vw,980px);z-index:3;transition:opacity .9s,transform .9s}
+#cap.hide{opacity:0;transform:translateY(16px)}
+#cap small{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px;letter-spacing:.06em;color:#fff6e0;text-shadow:0 1px 6px #000}
+#cap small b{background:var(--tc);border:1px solid rgba(255,246,224,.5);border-radius:14px;padding:3px 12px;font-weight:600;text-shadow:none;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+#cap .arn{display:block;font-size:clamp(40px,5vw,84px);line-height:1.3;color:var(--gold);text-shadow:0 3px 18px rgba(0,0,0,.85);margin:.1em 0 -.15em}
+#cap h1{margin:.1em 0 0;font:700 clamp(34px,4.4vw,70px)/1.05 "Almendra","Alegreya","Scheherazade New",serif;text-shadow:0 3px 18px rgba(0,0,0,.85);color:#fff6e0}
+#cap h1 i{font-style:normal;color:var(--gold);font-size:.62em;display:block;margin-top:.15em}
+.nav{position:fixed;top:50%;transform:translateY(-50%);z-index:4;width:64px;height:64px;border-radius:50%;border:1px solid rgba(245,234,210,.4);background:rgba(20,12,4,.4);color:#f5ead2;font-size:30px;cursor:pointer;backdrop-filter:blur(4px)}
+.nav:hover{background:rgba(176,138,46,.75)}
+#prev{left:22px}#next{right:22px}
+#dots{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:8px;z-index:4}
+#dots i{width:9px;height:9px;border-radius:50%;background:rgba(245,234,210,.35);cursor:pointer}
+#dots i.on{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+/* parchemin (même mécanique que le site de la sîra) */
+#scroll{position:fixed;left:50%;top:50%;z-index:6;width:min(92vw,90vh,1100px);aspect-ratio:1;transform:translate(-50%,-50%) translateY(37vh) scale(.62);transition:transform .94s cubic-bezier(.42,0,.16,1);pointer-events:none}
+#scroll.open{transform:translate(-50%,-50%)}
+#roll,#scroll.open .scroll-txt,#scroll.open #x{pointer-events:auto}
+#roll{position:absolute;inset:0;border:0;padding:0;background:none;cursor:pointer;clip-path:inset(38.85% 0);transition:clip-path .94s cubic-bezier(.42,0,.16,1);filter:drop-shadow(0 12px 24px rgba(0,0,0,.6))}
+#roll span{position:absolute;inset:0;background:url(rouleau-chevre.webp) center/100% 100% no-repeat;pointer-events:none;transition:transform .94s cubic-bezier(.42,0,.16,1)}
+#roll .paper{transform:translateY(38.85%)}
+#roll .rl{transform:translateY(-38.85%);clip-path:inset(88.6% 0 0)}
+#scroll.open #roll{clip-path:inset(0);cursor:default;filter:none}
+#scroll.open #roll span{transform:translateY(0)}
+#roll .lbl{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:700 clamp(15px,1.5vw,20px) "Almendra","Alegreya","Scheherazade New",serif;color:var(--ink);pointer-events:none;transition:opacity .3s;letter-spacing:.06em}
+#scroll.open .lbl{opacity:0}
+#roll:not(:disabled):hover{filter:drop-shadow(0 0 18px rgba(217,178,90,.8)) drop-shadow(0 12px 24px rgba(0,0,0,.6))}
+.scroll-txt{position:absolute;top:13.5%;bottom:13.5%;left:10%;right:11.5%;overflow:auto;color:var(--ink);opacity:0;visibility:hidden;transition:opacity .4s;padding:0 12px 10px;font-size:clamp(16px,1.25vw,20px);line-height:1.6;scrollbar-width:thin;scrollbar-color:#a07c45 transparent;scrollbar-gutter:stable;outline:none}
+#scroll.open .scroll-txt{opacity:1;visibility:visible;transition-delay:.75s}
+.scroll-txt h2{font:700 clamp(22px,2vw,32px)/1.15 "Almendra","Alegreya","Scheherazade New",serif;color:#5a2e0e;text-align:center;margin:.4em 0 .6em}
+.scroll-txt h2::after{content:"";display:block;width:140px;height:3px;margin:.4em auto 0;background:linear-gradient(90deg,transparent,var(--tc),transparent)}
+.scroll-txt h3{font:700 1.1em "Almendra","Alegreya","Scheherazade New",serif;color:#5a2e0e;margin:1em 0 .4em}
+.scroll-txt p{margin:0 0 .8em}
+.scroll-txt .src{font-size:.82em;font-style:italic;color:#6b4a26;border-top:1px solid rgba(110,70,30,.3);padding-top:.5em}
+.scroll-txt .src p{margin:0 0 .3em}
+.scroll-txt .tag{display:inline-block;background:var(--tc);color:#fff6e0;border-radius:12px;padding:1px 12px;font-size:.85em}
+.scroll-txt .big{font-size:2.4em;text-align:center;color:var(--tc);margin:.1em 0 .2em;line-height:1.5}
+.v{margin:0 0 1em;padding:.6em .9em;border-inline-start:3px solid var(--tc);background:rgba(255,250,235,.35);border-radius:0 8px 8px 0}
+.v .q{font-size:1.55em;line-height:2;text-align:right;color:#2b1608;margin:0 0 .2em}
+.v .tr{margin:0;font-size:.95em}
+.v .ref{font-size:.82em;color:#6b4a26;white-space:nowrap}
+.ghayb{font-size:.85em;font-style:italic;color:#6b4a26;text-align:center}
+.read .ay{padding:.5em 0;border-bottom:1px dashed rgba(110,70,30,.3)}
+.read .ay .q{font-size:1.7em;line-height:2.1;text-align:right;color:#2b1608;margin:0}
+.read .ay p{margin:.1em 0 0;font-size:.95em}
+.read .ay p b{color:var(--tc);margin-inline-end:6px}
+.read .bsm{text-align:center;font-size:1.8em;color:var(--tc);margin:.2em 0 .6em}
+.rbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 1em}
+.rbar button,.qc button,.btnrow a,.btnrow button,.pnav button,.toc button{border:1px solid #8a5a24;background:rgba(255,250,235,.6);color:#3a2412;border-radius:16px;padding:5px 14px;cursor:pointer;font-size:.92em;text-decoration:none}
+.rbar button[aria-pressed=true]{background:#5a2e0e;color:#fff}
+
+.read .ay{cursor:pointer;border-radius:8px;transition:background .3s}
+.read .ay:hover{background:rgba(255,250,235,.35)}
+.read .ay.on{background:rgba(217,178,90,.32);box-shadow:inset 3px 0 0 var(--tc)}
+.lis,.pl{border:0;cursor:pointer;color:#fff;background:var(--tc);border-radius:18px;font-size:.92em}
+.lis{padding:6px 16px}.lis[aria-pressed=true],.pl[aria-pressed=true]{background:#b08a2e}
+.pl{display:inline-flex;align-items:center;justify-content:center;min-width:2em;height:2em;padding:0 .5em;margin-inline-start:6px;font-size:.78em;vertical-align:middle;border-radius:1em;line-height:1}
+.lis{display:inline-flex;align-items:center;gap:.45em}
+.ic{width:1em;height:1em;fill:currentColor;flex:none;display:block}[dir=rtl] .ic{transform:none}
+.rec{font-size:.8em;color:#6b4a26;text-align:center;margin:-.4em 0 1em}
+.gw{display:grid;grid-template-columns:auto 1fr;gap:.3em 1em;align-items:baseline}
+.gw .q{font-size:1.45em;color:var(--tc);text-align:right}
+.gw div{padding:.3em 0;border-bottom:1px dashed rgba(110,70,30,.25)}
+.gw small{color:#6b4a26}
+.qz{margin:0 0 1em}.qc{display:flex;flex-direction:column;gap:6px}
+.qc button{text-align:start;border-radius:10px}
+.qc button.ok{background:#0e5a3a;color:#fff;border-color:#0e5a3a}.qc button.ko{opacity:.55}
+.qc button.ko.pick{background:#8e3a14;color:#fff;opacity:1}
+.ex{font-size:.88em;font-style:italic;color:#6b4a26;margin:.4em 0 0}
+.score{text-align:center;font-weight:700;color:#0e5a3a}
+.btnrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:1em 0}
+.btnrow a,.btnrow button,.pnav button{background:#5a2e0e;color:#fff;border-color:#5a2e0e;border-radius:18px;padding:7px 18px}
+.btnrow a:hover,.btnrow button:hover,.pnav button:hover{background:#b08a2e}
+.btnrow a.mk{background:var(--mk)}.btnrow a.md{background:var(--md)}
+.pnav{display:flex;justify-content:space-between;gap:10px;margin:1.6em 0 0}.pnav button[data-nav="1"]{margin-inline-start:auto}
+.toc{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:1.2em 0 .4em;padding-top:.8em;border-top:1px solid rgba(110,70,30,.35)}
+.toc button{font-size:.8em;padding:3px 11px;color:#5a2e0e;background:rgba(255,250,235,.5)}
+.toc button[aria-current=true],.toc button:hover{background:#5a2e0e;color:#fff}
+#x{position:absolute;top:3%;right:1%;width:44px;height:44px;border-radius:50%;border:0;background:#5a2e0e;color:#fff;font-size:22px;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .3s}
+#scroll.open #x{opacity:1;visibility:visible;transition-delay:.8s}
+#veil{position:fixed;inset:0;z-index:4;background:rgba(8,5,2,.45);opacity:0;pointer-events:none;transition:opacity .8s}
+#veil.on{opacity:1;pointer-events:auto}
+/* entrée */
+#intro{position:fixed;inset:0;z-index:10;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at center,rgba(10,6,2,.25),rgba(10,6,2,.85));transition:opacity 1.2s}
+#intro.gone{opacity:0;pointer-events:none}
+#intro .k{font-size:clamp(46px,5vw,84px);color:var(--gold);text-shadow:0 4px 24px #000;line-height:1.4}
+#intro h2{font:700 clamp(36px,5vw,80px)/1.05 "Almendra","Alegreya","Scheherazade New",serif;margin:.1em 0 .3em;color:#fff6e0;text-shadow:0 4px 24px #000}
+#intro p{max-width:780px;margin:0 auto 1.4em;font-size:clamp(17px,1.4vw,22px);opacity:.92;padding:0 20px;text-shadow:0 2px 10px #000}
+#go{font:700 20px "Almendra","Alegreya","Scheherazade New",serif;color:#2b1608;background:linear-gradient(180deg,#f0d48a,#c99a3c);border:0;border-radius:30px;padding:14px 36px;cursor:pointer;box-shadow:0 0 30px rgba(217,178,90,.5)}
+#go:hover{filter:brightness(1.1)}
+/* sommaire des sourates */
+#menu{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,rgba(10,6,2,.6),rgba(10,6,2,.93));opacity:0;pointer-events:none;transition:opacity .8s}
+#menu.on{opacity:1;pointer-events:auto}
+body.mopen #scroll,body.mopen #cap,body.mopen .nav,body.mopen #dots{visibility:hidden}
+#menu .mw{width:min(1240px,94vw);max-height:92vh;overflow:auto;text-align:center;padding:10px 20px;scrollbar-width:thin}
+#menu .k{font-size:clamp(26px,2.4vw,38px);color:var(--gold);line-height:1.4}
+#menu h2{font:700 clamp(30px,3vw,46px)/1.05 "Almendra","Alegreya","Scheherazade New",serif;margin:0 0 .15em;color:#fff6e0;text-shadow:0 4px 24px #000}
+#menu .sub{opacity:.85;margin:0 0 10px;font-size:18px}
+.ord{display:inline-flex;border:1px solid rgba(245,234,210,.4);border-radius:22px;overflow:hidden;margin:0 0 14px}
+.ord button{background:rgba(20,12,4,.45);color:#f5ead2;border:0;padding:8px 18px;cursor:pointer;font-size:16px}
+.ord button[aria-pressed=true]{background:rgba(176,138,46,.85);color:#1a0f05}
+#mtl{position:relative;height:44px;margin:0 1% 8px}
+#mtl .bar{position:absolute;left:0;right:0;bottom:6px;height:10px;display:flex;border-radius:5px;overflow:hidden}
+#mtl .bar i{display:block;height:100%;flex:1}
+#mtl .ev{position:absolute;bottom:6px;height:38px;border-left:2px solid var(--gold)}
+#mtl .ev b{position:absolute;top:0;left:0;transform:translateX(-50%);white-space:nowrap;font:600 14px "Alegreya","Scheherazade New",serif;background:rgba(20,12,4,.75);border:1px solid rgba(217,178,90,.6);border-radius:14px;padding:2px 12px}
+#mtl .ev b i{font-style:normal;color:var(--gold)}
+#mtl .ends{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;font-size:14px;opacity:.75}
+#mchs{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:6px;margin:10px 0 8px}
+#mchs a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:50px;border-radius:9px;text-decoration:none;color:#fff6e0;border:1px solid rgba(255,246,224,.18);transition:transform .15s,box-shadow .15s}
+#mchs a.m{background:linear-gradient(160deg,#a06b1c,var(--mk))}
+#mchs a.d{background:linear-gradient(160deg,#137a4f,var(--md))}
+#mchs a.deb::after{content:"";position:absolute;inset:3px;border:1px dashed rgba(255,226,160,.8);border-radius:7px;pointer-events:none}
+#mchs a small{position:absolute;top:3px;inset-inline-start:7px;font:600 12px "Alegreya","Scheherazade New",serif;opacity:.85}
+#mchs a span{font-family:"Hafs","Scheherazade New",serif;font-size:18px;line-height:1.1;margin-top:9px}
+#mchs a:hover,#mchs a:focus-visible{transform:scale(1.12);box-shadow:0 0 14px rgba(217,178,90,.85);outline:none;z-index:1}
+#mchs a.cur{box-shadow:0 0 0 3px #d9b25a}
+#mcap{min-height:52px;font-size:18px;margin-top:4px}
+#mcap b{display:block;font:700 22px "Almendra","Alegreya","Scheherazade New",serif;color:#fff6e0}
+#mcap span{opacity:.8;font-size:15px}
+.eleg{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;font-size:15px;opacity:.9;margin:4px 0 14px}
+.eleg i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-inline-end:6px;vertical-align:-2px}
+.eleg i.m{background:var(--mk)}.eleg i.d{background:var(--md)}.eleg i.deb{border:1px dashed #d9b25a}
+.links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.links a,.links button{color:#f5ead2;text-decoration:none;background:rgba(20,12,4,.45);border:1px solid rgba(245,234,210,.4);border-radius:20px;padding:8px 18px;font-size:16px;cursor:pointer}
+.links a:hover,.links button:hover{background:rgba(176,138,46,.7)}
+#mx{position:absolute;top:18px;inset-inline-end:22px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(245,234,210,.4);background:rgba(20,12,4,.45);color:#f5ead2;font-size:22px;cursor:pointer}
+.soon{font-size:.8em;opacity:.7}
+#lp{position:fixed;inset:0;z-index:12;display:none;align-items:center;justify-content:center;background:rgba(8,5,2,.7)}
+#lp.on{display:flex}
+#lp .box{width:min(560px,92vw);background:#f3e6c6;color:#3a2412;border-radius:16px;padding:22px 26px;box-shadow:0 20px 60px rgba(0,0,0,.6);position:relative}
+#lp h2{margin:0 0 .5em;font:700 26px "Almendra","Alegreya","Scheherazade New",serif;color:#5a2e0e;text-align:center}
+#lp label{display:block;font-weight:600;margin:.8em 0 .25em}
+#lp select,.rbar select{width:100%;font:inherit;font-size:16px;padding:7px 10px;border-radius:10px;border:1px solid #8a5a24;background:#fffaf0;color:#3a2412}
+#lp select,.rbar select{-webkit-appearance:none;appearance:none;padding-inline-end:2.6em;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235a2e0e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px 8px}
+[dir=rtl] #lp select,[dir=rtl] .rbar select{background-position:left 14px center}
+#lp p{font-size:.9em;font-style:italic;color:#6b4a26;margin:1em 0 0}
+#lp .lx{position:absolute;top:10px;inset-inline-end:12px;width:38px;height:38px;border-radius:50%;border:0;background:#5a2e0e;color:#fff;font-size:20px;cursor:pointer}
+.rbar label{display:flex;align-items:center;gap:6px;font-size:.88em}
+.rbar select{width:auto;max-width:min(24em,100%);font-size:.88em;padding-block:4px;padding-inline:10px 2.6em;text-overflow:ellipsis}
+.rbar .shaklbtn{font-family:"Scheherazade New","Amiri",serif;font-size:1.15em;padding:2px 14px;border:1px solid #b08a2e;border-radius:6px;background:rgba(255,250,235,.6);color:#5a3a10;cursor:pointer}.rbar .shaklbtn[aria-pressed=true]{background:#8A5A14;color:#fff8e6}
+.read .ay .tf,.v .tf{font-size:.85em;color:#4a3018;background:rgba(255,250,235,.45);border-inline-start:2px solid #b08a2e;padding:.3em .7em;margin:.35em 0 .2em;border-radius:4px}
+.v .tr .tx{display:inline}
+[dir=rtl] #cap{left:auto;right:6vw}
+[dir=rtl] .v{border-radius:8px 0 0 8px}
+[dir=rtl] #prev{left:auto;right:22px}[dir=rtl] #next{right:auto;left:22px}
+[dir=rtl] #mtl .ev{border-left:0;border-right:2px solid var(--gold)}
+[dir=rtl] #mtl .ev b{left:auto;right:0;transform:translateX(50%)}
+[dir=rtl] body{font-family:"Scheherazade New","Amiri",serif}
+[dir=rtl] .scroll-txt{font-size:clamp(21px,1.65vw,27px);line-height:1.85}
+[dir=rtl] #intro h2,[dir=rtl] .scroll-txt h2,[dir=rtl] .scroll-txt h3,[dir=rtl] #cap h1,[dir=rtl] #menu h2,[dir=rtl] #mcap b,[dir=rtl] #lp h2{font-family:"Katibeh","Amiri",serif;font-weight:400}
+[dir=rtl] #cap h1,[dir=rtl] .scroll-txt h2,[dir=rtl] #menu h2{font-size:1.15em}
+[dir=rtl] #top .t,[dir=rtl] #roll .lbl,[dir=rtl] #go,[dir=rtl] #mtl .ev b{font-family:"Scheherazade New","Amiri",serif}
+.read p:is([lang=ar],[lang=ur],[lang=fa]){font-family:"Scheherazade New","Amiri",serif;line-height:1.85}
+html:not([dir=rtl]) .read p:is([lang=ar],[lang=ur],[lang=fa]){font-size:1.3em}
+html[lang=ja] body,html[lang=zh] body{font-family:"Alegreya","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP","Noto Serif SC",serif}
+
+@font-face{font-family:"Hafs";src:url(fonts/UthmanicHafs18.ttf) format("truetype");font-display:swap}
+/* sommaire des trois tiers */
+#menu .mw{width:min(1400px,96vw);max-height:94vh}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:14px 0 10px;text-align:start}
+.tier{background:rgba(20,12,4,.55);border:1px solid rgba(217,178,90,.35);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.tier .hd{position:relative;height:150px;background:#1a1006 center/cover no-repeat}
+.tier .hd::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,6,2,.05),rgba(10,6,2,.85))}
+.tier .hd div{position:absolute;left:16px;right:16px;bottom:10px;z-index:1}
+.tier .hd .ar{font-family:"Scheherazade New",Amiri,serif;font-size:26px;color:var(--gold);line-height:1.3;display:block;direction:rtl;text-align:right}
+.tier .hd h3{margin:0;font:700 25px "Almendra","Alegreya",serif;color:#fff6e0;text-shadow:0 2px 10px #000}
+.tier .bd{padding:12px 16px 16px;font-size:15px}
+.tier .bd>p{margin:0 0 10px;opacity:.88;line-height:1.45}
+.tier h4{margin:12px 0 6px;font:600 13px "Alegreya",serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);opacity:.9}
+.it{display:flex;align-items:center;gap:10px;width:100%;text-align:start;border:1px solid rgba(245,234,210,.14);background:rgba(255,246,224,.04);color:#f5ead2;border-radius:10px;padding:5px 8px 5px 5px;margin:0 0 5px;cursor:pointer;font-size:14.5px;line-height:1.25;text-decoration:none}
+.it i{flex:none;width:46px;height:32px;border-radius:6px;background:#2a1a0a center/cover no-repeat}
+.it i.new{background:repeating-linear-gradient(135deg,#3a2a14 0 6px,#2a1d0c 6px 12px)}
+.it span{flex:1}
+.it small{flex:none;font-size:11.5px;border-radius:10px;padding:2px 8px;white-space:nowrap}
+.it.off{cursor:default;filter:grayscale(1);opacity:.45}
+.it.off small{border:1px solid rgba(245,234,210,.4)}
+.it.ok{border-color:rgba(217,178,90,.8);background:linear-gradient(90deg,rgba(176,138,46,.35),rgba(176,138,46,.08));box-shadow:0 0 14px rgba(217,178,90,.25)}
+.it.ok small{background:linear-gradient(180deg,#f0d48a,#c99a3c);color:#2b1608;font-weight:700}
+.it.ok:hover,.it.ok:focus-visible{background:rgba(176,138,46,.55);outline:none}
+.tier.t-tawhid{--tc2:#2f5d8a}.tier.t-qasas{--tc2:#8A5A14}.tier.t-ahkam{--tc2:#0e5a3a}
+.tier .hd{border-bottom:3px solid var(--tc2)}
+.startb{display:inline-flex;align-items:center;gap:10px;font:700 18px "Almendra","Alegreya",serif;color:#2b1608;background:linear-gradient(180deg,#f0d48a,#c99a3c);border:0;border-radius:24px;padding:9px 24px;cursor:pointer;text-decoration:none;box-shadow:0 0 22px rgba(217,178,90,.4)}
+.cnt{font-size:14px;opacity:.75;margin:6px 0 0}
+/* scènes spéciales */
+.frise{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;margin:.6em 0 .3em}
+.frise b{font-weight:600;font-size:.82em;padding:3px 10px;border-radius:12px;border:1px solid #8a5a24;background:rgba(255,250,235,.5);color:#3a2412;white-space:nowrap}
+.frise b.on{background:var(--tc);color:#fff6e0;border-color:var(--tc);box-shadow:0 0 0 3px rgba(138,90,20,.25)}
+.frise em{color:#8a5a24;font-style:normal}
+.fcap{text-align:center;font-size:.8em;font-style:italic;color:#6b4a26;margin:0 0 1em}
+.sure h3{display:flex;align-items:center;gap:8px}
+.sure ul{margin:0 0 .6em;padding-inline-start:1.3em}.sure li{margin:0 0 .3em}
+.sure .k1{color:#0e5a3a}.sure .k2{color:#8a5a14}.sure .k3{color:#8e3a14}
+.les{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.les div{background:rgba(255,250,235,.4);border-radius:10px;padding:.5em .8em;border-inline-start:3px solid var(--tc)}
+.les b{display:block;font-family:"Almendra","Alegreya",serif;color:#5a2e0e;margin-bottom:.2em}
+.les p{margin:0;font-size:.92em}
+.dua{font-family:"Scheherazade New",Amiri,serif;direction:rtl;text-align:center;font-size:1.45em;line-height:1.9;color:#2b1608;background:rgba(255,250,235,.45);border-radius:10px;padding:.4em .8em;margin:0 0 1em}
+.btnrow .off{opacity:.5;cursor:default;filter:grayscale(1)}
+#top .t small{font:400 13px "Alegreya",serif;opacity:.75;margin-inline-start:8px}
+@media (max-width:1100px){.tiers{grid-template-columns:1fr}.les{grid-template-columns:1fr}}
+.it.seen{border-color:#5aa0c8;background:linear-gradient(90deg,rgba(60,130,180,.35),rgba(60,130,180,.08));box-shadow:none}
+.it.seen small{background:#5aa0c8;color:#08121a}
+.it.done{border-color:#3fae7a;background:linear-gradient(90deg,rgba(30,140,90,.4),rgba(30,140,90,.1));box-shadow:none}
+.it.done small{background:#3fae7a;color:#051a10}
+.startb.done{background:linear-gradient(180deg,#7fd6a8,#3fae7a)}
+.lg{display:inline-block;width:14px;height:14px;border-radius:4px;margin-inline-end:6px;vertical-align:-2px}
+.lg.n{background:#d9b25a}.lg.s{background:#5aa0c8}.lg.d{background:#3fae7a}.lg.o{background:#6b6258}
+.scroll-txt .hd{margin:0 0 1em;padding:.5em .9em;background:rgba(255,250,235,.3);border-radius:8px;border:1px dashed rgba(110,70,30,.35)}
+.scroll-txt .hd p{margin:0 0 .2em;font-style:italic}.scroll-txt .hd small{color:#6b4a26;font-size:.8em}
+.scroll-txt h3{border-top:1px solid rgba(110,70,30,.2);padding-top:.6em}
+.tier .tvid{display:inline-block;margin:.2em 0 .8em;padding:.45em 1em;border-radius:999px;background:#0e5a3a;color:#fff;text-decoration:none;font-size:.92em}
+.tier .tvid:hover{filter:brightness(1.15)}
+
+</style>
+</head>
+<body>
+<div id="stage"><div class="bg" id="bgA"><img alt=""></div><div class="bg" id="bgB"><img alt=""></div><canvas id="dust"></canvas><div id="vig"></div></div>
+<div id="ldr" aria-live="polite"><i></i><span>Chargement…</span></div>
+<div id="top"><button type="button" id="chbtn">Les trois tiers</button><span class="t" id="ttl"></span><a href="https://itqan4all.com/coran/" target="_blank" rel="noopener">Le Noble Coran</a><a href="https://itqan4all.com/sira/" target="_blank" rel="noopener">La sîra <span class="saw">ﷺ</span></a></div>
+<div id="cap" class="hide"><small id="cnt"></small><span class="arn saw" id="carn"></span><h1 id="stitle"></h1></div>
+<button class="nav" id="prev" type="button" aria-label="Précédent">‹</button><button class="nav" id="next" type="button" aria-label="Suivant">›</button>
+<div id="dots"></div>
+<div id="veil"></div>
+<div id="scroll"><button id="roll" type="button"><span class="paper"></span><span class="rl"></span><b class="lbl" id="lbl"></b></button><div class="scroll-txt" id="txt" tabindex="0"></div><button id="x" type="button" aria-label="Fermer">×</button></div>
+<div id="menu" role="dialog" aria-modal="true"><button id="mx" type="button" aria-label="Fermer">×</button><div class="mw">
+<div class="k saw">أَثْلَاثُ القُرْآنِ</div><h2>Les trois tiers du Coran</h2><p class="sub">L'unicité d'Allah &#xFDFF;, les récits des peuples d'avant nous, et les règles.</p>
+<a class="startb" id="startb" href="#ep-intro">✦ Commencer par l'introduction</a>
+<div class="tiers" id="tiers"></div>
+<p class="eleg"><span><i class="lg n"></i>Nouveau</span><span><i class="lg s"></i>Consulté</span><span><i class="lg d"></i>Terminé (quiz complété)</span><span><i class="lg o"></i>Bientôt disponible</span></p><p class="cnt" id="cntx"></p>
+<div class="links"><a href="https://itqan4all.com/coran/" target="_blank" rel="noopener">Le Noble Coran (114 sourates)</a><a href="https://itqan4all.com/sira/" target="_blank" rel="noopener">La sîra <span class="saw">ﷺ</span></a><a href="https://play.google.com/apps/testing/app.itqane.faraid" target="_blank" rel="noopener">L'application Itqân</a><button type="button" id="mintro">Revoir l'entrée</button></div>
+</div></div>
+<div id="intro"><div><div class="k saw">أَثْلَاثُ القُرْآنِ</div><h2>Les trois tiers du Coran</h2><p>« Qul huwa Llâhu ahad équivaut au tiers du Coran. » Les savants l'expliquent ainsi : le Coran parle de l'unicité d'Allah &#xFDFF;, des récits des peuples anciens et des règles. Entrez dans chacun de ces trois tiers, sujet par sujet, histoire par histoire.</p><button id="go" type="button">Entrer</button></div></div>
+<script src="data.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])).replace(/[\uFD40-\uFD4F\uFDFA\uFDFF]/g,c=>`<span class="saw">${c}</span>`);
+const AD=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const CORAN='https://itqan4all.com/coran/',SIRA='https://itqan4all.com/sira/';
+let S=[],cur=0,EP='',opened=false,menuOn=false,autoT=null;
+let front=$('bgA'),back=$('bgB'),kb=0,want='';
+const ready=(()=>{let k=0;return()=>{if(k++)return;$('ldr').classList.add('off');setTimeout(()=>$('ldr').remove(),700)}})();setTimeout(ready,8000);
+function setBg(id){const src='img/'+id+'.webp';want=src;const im=back.querySelector('img');let done=0;
+ if(front.querySelector('img').getAttribute('src')===src&&front.classList.contains('on')){ready();return}
+ const go=()=>{if(done++||want!==src)return;ready();back.className='bg k'+(kb++%4)+' on';front.classList.remove('on');[front,back]=[back,front]};
+ im.onload=go;im.src=src;if(im.complete&&im.naturalWidth)go()}
+function verses(refs){return (refs||[]).map(r=>{const m=/^(\d+):(\d+)(?:-(\d+))?/.exec(r);const s=+m[1],a=+m[2],b=+(m[3]||a);const ar=[],tr=[];
+ for(let i=a;i<=b;i++){const x=D.v[s+':'+i];if(!x)continue;ar.push(x[0]+' '+AD(i));tr.push(x[1])}
+ return `<div class="v"><p class="q">${E(ar.join(' '))}</p><p class="tr">« ${E(tr.join(' '))} » <span class="ref">(${E(D.sn[s][1])}, ${E(r)})</span></p></div>`}).join('')}
+const paras=a=>(a||[]).map(p=>`<p>${E(p)}</p>`).join('');
+const refs=a=>a&&a.length?`<div class="src">${a.map(x=>`<p>${E(x)}</p>`).join('')}</div>`:'';
+const FRISE=['Âdam ﵇','Nûh ﵇','Hûd ﵇ · \'Âd','Sâlih ﵇ · Thamûd','Ibrâhîm ﵇','Lût ﵇','Yûsuf ﵇','Shu\'ayb ﵇ · Madyan','Mûsâ ﵇ · Pharaon','Dâwûd ﵇','Sulaymân ﵇','\'Îsâ ﵇','Muhammad ﷺ'];
+const vb=v=>`<div class="v"><p class="q">${E(v.ar.map((t,i)=>t+' '+AD(v.a0+i)).join(' '))}</p><p class="tr">« ${E(v.fr)} » <span class="ref">(${E(v.sn)}, ${E(v.ref)})</span></p></div>`;
+const hb=x=>`<div class="hd"><p>${E(x.t)}</p><small>${x.who?E(x.who)+' · ':''}${E(x.src)}</small></div>`;
+function sceneHtml(sc){let h=`<h2>${E(sc.t)}</h2>`;if(sc.ghayb)h+=`<p class="ghayb">${E(sc.ghayb)}</p>`;
+ if(sc.kind==='time')h+=`<div class="frise">${FRISE.map((x,k)=>(k?'<em>›</em>':'')+`<b class="${k===(sc.on??2)?'on':''}">${E(x)}</b>`).join('')}</div><p class="fcap">${E(sc.fcap||"Ordre relatif d'après le Coran et la Sunna, sans échelle de temps.")}</p>`;
+ h+=paras(sc.p);
+ if(sc.videos)h+=`<div class="btnrow">${sc.videos.map(v=>/^https:\/\/www\.youtube\.com\//.test(v[0])?`<a href="${E(v[0])}" target="_blank" rel="noopener">▶ ${E(v[1])}</a>`:'').join('')}</div>`;
+ if(sc.vo)h+=sc.vo.map(vb).join('');
+ if(sc.hd)h+=sc.hd.map(hb).join('');
+ if(sc.items)h+=sc.items.map(it=>`<h3>${E(it.h)}</h3><p>${E(it.p)}</p>${(it.v||[]).map(vb).join('')}${(it.hd||[]).map(hb).join('')}`).join('');
+ if(sc.dua)h+=`<p class="dua">${E(sc.dua)}</p>`;
+ h+=verses(sc.v);
+ if(sc.kind==='sure')h+=`<div class="sure"><h3 class="k1">✓ Ce qui est sûr (Coran et Sunna)</h3><ul>${sc.sure.map(x=>`<li>${E(x)}</li>`).join('')}</ul><h3 class="k2">? Ce qu'on ne sait pas avec certitude</h3><ul>${sc.doubt.map(x=>`<li>${E(x)}</li>`).join('')}</ul><h3 class="k3">✗ Ce qu'on écarte</h3><ul>${sc.rej.map(x=>`<li>${E(x)}</li>`).join('')}</ul></div>`;
+ if(sc.lessons)h+=`<div class="les">${sc.lessons.map(l=>`<div><b>${E(l[0])}</b><p>${E(l[1])}</p></div>`).join('')}</div>`;
+ if(sc.kind==='quiz')h+=sc.q.map((x,k)=>`<div class="qz"><p><b>${k+1}. ${E(x.q)}</b></p><div class="qc" data-ok="${x.a}">${x.o.map((o,j)=>`<button type="button" data-j="${j}">${E(o)}</button>`).join('')}</div><p class="ex" hidden>${E(x.e)}</p></div>`).join('')+'<p class="score"></p>';
+ if(sc.kind==='nextch'){const L=[];D.tiers.forEach(t=>t.groups.forEach(g=>g.items.forEach(i=>L.push([t.id,i]))));const k=L.findIndex(x=>x[1].id===EP);const nx=k>=0?L.slice(k+1).concat(L.slice(0,k)).find(x=>x[0]===L[k][0]):null;
+  if(nx)h+=`<div class="btnrow">${nx[1].ready?`<a href="#ep-${nx[1].id}">Chapitre suivant : ${E(nx[1].t)}</a>`:`<a class="off" aria-disabled="true">${E(nx[1].t)} · bientôt disponible</a>`}</div>`}
+ if(sc.kind==='nextch')h+=`<div class="btnrow"><a href="https://play.google.com/apps/testing/app.itqane.faraid" target="_blank" rel="noopener">L'application Itqân</a><button type="button" data-menu>Les trois tiers</button><a href="${CORAN}" target="_blank" rel="noopener">Le Noble Coran</a></div>`;
+ if(sc.kind==='endintro')h+=`<div class="btnrow"><a href="#ep-ad">Lire le modèle : 'Âd et Hûd ﵇</a><button type="button" data-menu>Les trois tiers</button></div>`;
+ return h+refs(sc.src)}
+function show(k,auto){clearTimeout(autoT);closeScroll();cur=Math.max(0,Math.min(S.length-1,k));const s=S[cur];setBg(s.img);
+ const ep=D.ep[EP],cap=$('cap');cap.classList.add('hide');setTimeout(()=>{
+  $('cnt').innerHTML=`<b>${E(EP==='intro'?'Introduction':ep.tier||'Le tiers des récits')}</b> ${cur+1} / ${S.length}`;
+  $('carn').textContent=cur?'':(ep.ar||'أَثْلَاثُ القُرْآنِ');$('stitle').innerHTML=E(cur?s.t:ep.t);
+  if(!opened)cap.classList.remove('hide')},700);
+ $('ttl').innerHTML=E(ep.t);
+ $('txt').innerHTML=sceneHtml(s)+`<div class="pnav">${cur?`<button type="button" data-nav="-1">‹ Précédent</button>`:''}${cur<S.length-1?`<button type="button" data-nav="1">Suivant ›</button>`:''}</div><nav class="toc">${S.map((x,j)=>`<button type="button" data-go="${j}"${j===cur?' aria-current="true"':''}>${E(x.t)}</button>`).join('')}</nav>`;
+ $('txt').scrollTop=0;$('lbl').textContent=cur?s.t:'Ouvrir le parchemin';
+ $('dots').innerHTML=S.map((_,j)=>`<i data-k="${j}" class="${j===cur?'on':''}"></i>`).join('');
+ $('prev').style.visibility=cur?'visible':'hidden';$('next').style.visibility=cur<S.length-1?'visible':'hidden';
+ if(auto){const k0=cur;autoT=setTimeout(()=>{if(cur===k0&&!menuOn)openScroll()},3200)}
+ const nx=S[cur+1];if(nx){const p=new Image();p.src='img/'+nx.img+'.webp'}
+ if(EP==='intro'&&cur===S.length-1)mark('intro',{d:1});
+ try{localStorage.setItem('tiers_pos',JSON.stringify({ep:EP,k:cur}))}catch(e){}}
+function openScroll(){if(opened)return;opened=true;$('scroll').classList.add('open');$('veil').classList.add('on');$('cap').classList.add('hide');setTimeout(()=>$('txt').focus({preventScroll:true}),900)}
+function closeScroll(){if(!opened)return;opened=false;$('scroll').classList.remove('open');$('veil').classList.remove('on');$('cap').classList.remove('hide')}
+$('roll').onclick=openScroll;$('x').onclick=$('veil').onclick=()=>{clearTimeout(autoT);closeScroll()};
+$('prev').onclick=()=>show(cur-1,true);$('next').onclick=()=>show(cur+1,true);
+$('dots').onclick=e=>{const d=e.target.closest('i');if(d)show(+d.dataset.k,true)};
+addEventListener('keydown',e=>{if(menuOn||!S.length||!$('intro').classList.contains('gone'))return;
+ if(e.key==='Escape')closeScroll();else if(e.key===' '&&!opened){e.preventDefault();openScroll()}
+ else if(e.key==='ArrowRight'&&cur<S.length-1)show(cur+1,true);else if(e.key==='ArrowLeft'&&cur>0)show(cur-1,true)});
+$('txt').addEventListener('click',e=>{
+ const nv=e.target.closest('.pnav button');if(nv){show(cur+(+nv.dataset.nav),true);return}
+ const g=e.target.closest('.toc button');if(g){show(+g.dataset.go);setTimeout(openScroll,350);return}
+ if(e.target.closest('[data-menu]')){openMenu();return}
+ if(e.target.closest('a.off')){e.preventDefault();return}
+ const qb=e.target.closest('.qc button');if(qb){const box=qb.parentElement;if(box.dataset.done)return;box.dataset.done=qb.dataset.j;for(const x of box.children){x.classList.add(x.dataset.j===box.dataset.ok?'ok':'ko');if(x===qb)x.classList.add('pick')}box.nextElementSibling.hidden=false;
+  const qs=[...$('txt').querySelectorAll('.qc')],d=qs.filter(x=>x.dataset.done);if(d.length===qs.length){const sc=d.filter(x=>x.dataset.done===x.dataset.ok).length+'/'+qs.length;$('txt').querySelector('.score').textContent='Score : '+sc.replace('/',' / ');mark(EP,{d:1,q:sc})}}});
+addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;$('stage').style.transform=`translate(${-x*14}px,${-y*10}px)`});
+(function(){const c=$('dust'),g=c.getContext('2d');let W,H,P=[];const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight};rs();addEventListener('resize',rs);
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ for(let i=0;i<140;i++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.4,vx:(Math.random()*.3+.05)/1000,vy:(Math.random()-.6)*.12/1000,a:Math.random()*.6+.2,f:Math.random()*6});
+ (function fr(t){g.clearRect(0,0,W,H);for(const p of P){p.x+=p.vx;p.y+=p.vy+Math.sin(t/2000+p.f)*.00008;if(p.x>1.02)p.x=-.02;if(p.y<-.02)p.y=1.02;if(p.y>1.02)p.y=-.02;g.globalAlpha=p.a*(.6+.4*Math.sin(t/700+p.f));g.fillStyle='#ffe2a0';g.beginPath();g.arc(p.x*W,p.y*H,p.r,0,7);g.fill()}requestAnimationFrame(fr)})(0)})();
+// sommaire des trois tiers + progression du visiteur (couleur : nouveau, consulté, terminé)
+let PG={};try{PG=JSON.parse(localStorage.getItem('tiers_prog')||'{}')}catch(e){}
+const savePG=()=>{try{localStorage.setItem('tiers_prog',JSON.stringify(PG))}catch(e){}};
+const mark=(id,o)=>{PG[id]=Object.assign(PG[id]||{},o);savePG()};
+function drawTiers(){let nAll=0,nOk=0;
+ $('tiers').innerHTML=D.tiers.map(T=>`<section class="tier t-${T.id}"><div class="hd" style="background-image:url(th/${T.img}.webp)"><div><span class="ar">${E(T.ar)}</span><h3>${E(T.t)}</h3></div></div><div class="bd"><p>${E(T.d)}</p>${(T.videos||[]).filter(v=>/^https:\/\/www\.youtube\.com\//.test(v[0])).map(v=>`<a class="tvid" href="${E(v[0])}" target="_blank" rel="noopener">▶ ${E(v[1])}</a>`).join('')}${T.groups.map(G=>`<h4>${E(G.g)}</h4>${G.items.map(it=>{nAll++;if(it.ready)nOk++;
+ const th=it.img?`<i style="background-image:url(th/${it.img}.webp)"></i>`:'<i class="new"></i>';
+ if(!it.ready)return `<div class="it off" aria-disabled="true">${th}<span>${E(it.t)}</span><small>Bientôt disponible</small></div>`;
+ const g=PG[it.id]||{},st=g.d?'done':g.s?'seen':'ok',lb=g.d?('Terminé ✓'+(g.q?' · quiz '+g.q:'')):g.s?'Consulté':'Lire';
+ return `<a class="it ok ${st}" href="#ep-${it.id}">${th}<span>${E(it.t)}</span><small>${E(lb)}</small></a>`}).join('')}`).join('')}</div></section>`).join('');
+ const pi=PG.intro||{};$('startb').innerHTML=pi.d?'✓ Introduction lue · la relire':pi.s?'↻ Reprendre l\'introduction':'✦ Commencer par l\'introduction';$('startb').className='startb'+(pi.d?' done':'');
+ $('cntx').textContent=`${nOk} chapitre${nOk>1?'s':''} disponible${nOk>1?'s':''} sur ${nAll} prévus. Les autres arrivent bientôt, in shâ' Allâh.`}
+drawTiers();
+function openMenu(){drawTiers();menuOn=true;document.body.classList.add('mopen');closeScroll();$('menu').classList.add('on');$('mx').style.display=S.length?'':'none';if(!S.length)setBg('kursi');$('ttl').textContent=''}
+function closeMenu(){menuOn=false;document.body.classList.remove('mopen');$('menu').classList.remove('on')}
+$('chbtn').onclick=openMenu;$('mx').onclick=()=>{if(S.length){closeMenu();$('ttl').innerHTML=E(D.ep[EP].t)}};
+$('mintro').onclick=()=>{closeMenu();$('intro').classList.remove('gone');setBg('unicite')};
+addEventListener('keydown',e=>{if(menuOn&&e.key==='Escape'&&S.length){e.stopImmediatePropagation();closeMenu()}},true);
+async function openEp(id,k){if(!D.ep[id]){try{const r=await fetch('ch/'+id+'.json');if(!r.ok)throw 0;D.ep[id]=await r.json()}catch(e){return openMenu()}}EP=id;S=D.ep[id].scenes.slice();
+ if(id==='intro')S.push({t:'Et maintenant',img:'kursi',kind:'endintro',p:['Le premier chapitre préparé est l\'histoire de \'Âd et de Hûd ﵇ : elle sert de modèle pour toutes les autres. Les chapitres grisés du sommaire arriveront bientôt.']});
+ mark(id,{s:1});closeMenu();show(k||0,true)}
+function route(){const m=/^#ep-([\w-]+)$/.exec(location.hash);if(m)openEp(m[1]);else openMenu()}
+addEventListener('hashchange',()=>{if($('intro').classList.contains('gone'))route()});
+$('go').onclick=()=>{$('intro').classList.add('gone');route()};
+setBg('unicite');
+}
+</script>
+<script src="mobile.js"></script>
+</body>
+</html>
