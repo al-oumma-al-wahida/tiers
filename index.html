@@ -248,26 +248,32 @@ html[lang=ja] body,html[lang=zh] body{font-family:"Alegreya","Hiragino Mincho Pr
 </head>
 <body>
 <div id="stage"><div class="bg" id="bgA"><img alt=""></div><div class="bg" id="bgB"><img alt=""></div><canvas id="dust"></canvas><div id="vig"></div></div>
-<div id="ldr" aria-live="polite"><i></i><span>Chargement…</span></div>
-<div id="top"><button type="button" id="chbtn">Les trois tiers</button><span class="t" id="ttl"></span><a href="https://itqan4all.com/coran/" target="_blank" rel="noopener">Le Noble Coran</a><a href="https://itqan4all.com/sira/" target="_blank" rel="noopener">La sîra <span class="saw">ﷺ</span></a></div>
+<div id="ldr" aria-live="polite"><i></i><span data-t>Chargement…</span></div>
+<style>#lgsel{position:fixed;top:10px;inset-inline-end:12px;z-index:9999;appearance:none;-webkit-appearance:none;font:14px system-ui,sans-serif;color:#3b2a10;background:#f6ecd4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235a3d10' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;border:1px solid #b08a3e;border-radius:8px;padding:6px 2.6em 6px 12px;min-width:12em;cursor:pointer;opacity:.92}#top{padding-inline-end:15em !important}[dir=rtl] #lgsel{background-position:left 14px center;padding:6px 12px 6px 2.6em}</style>
+<select id="lgsel" aria-label="Langue / Language"></select><script>document.addEventListener('DOMContentLoaded',function(){var N='fr:Français,ar:العربية,en:English,de:Deutsch,es:Español,pt:Português,nl:Nederlands,ru:Русский,tr:Türkçe,id:Bahasa Indonesia,ms:Bahasa Melayu,ur:اردو,fa:فارسی,bn:বাংলা,kk:Қазақша,ja:日本語,zh:中文,mn:Монгол,my:မြန်မာ,sw:Kiswahili,ha:Hausa,so:Soomaali,om:Afaan Oromoo,yo:Yorùbá,wo:Wolof,ff:Pulaar,bm:Bamanankan,ce:Нохчийн'.split(','),s=document.getElementById('lgsel');N.forEach(function(x){var k=x.split(':');if(I4A_LANGS.indexOf(k[0])<0)return;var o=document.createElement('option');o.value=k[0];o.textContent=k[1];if(k[0]===LG)o.selected=true;s.appendChild(o)});s.addEventListener('change',function(){try{localStorage.setItem('itqan_lang',s.value)}catch(e){}var u=new URL(location.href);u.searchParams.set('lang',s.value);location.href=u.toString()})});</script>
+<div id="top"><button type="button" id="chbtn" data-t>Les trois tiers</button><span class="t" id="ttl"></span><a href="https://itqan4all.com/coran/" target="_blank" rel="noopener" data-t>Le Noble Coran</a><a href="https://itqan4all.com/sira/" target="_blank" rel="noopener" data-t>La sîra <span class="saw">ﷺ</span></a></div>
 <div id="cap" class="hide"><small id="cnt"></small><span class="arn saw" id="carn"></span><h1 id="stitle"></h1></div>
 <button class="nav" id="prev" type="button" aria-label="Précédent">‹</button><button class="nav" id="next" type="button" aria-label="Suivant">›</button>
 <div id="dots"></div>
 <div id="veil"></div>
 <div id="scroll"><button id="roll" type="button"><span class="paper"></span><span class="rl"></span><b class="lbl" id="lbl"></b></button><div class="scroll-txt" id="txt" tabindex="0"></div><button id="x" type="button" aria-label="Fermer">×</button></div>
 <div id="menu" role="dialog" aria-modal="true"><button id="mx" type="button" aria-label="Fermer">×</button><div class="mw">
-<div class="k saw">أَثْلَاثُ القُرْآنِ</div><h2>Les trois tiers du Coran</h2><p class="sub">L'unicité d'Allah &#xFDFF;, les récits des peuples d'avant nous, et les règles.</p>
-<a class="startb" id="startb" href="#ep-intro">✦ Commencer par l'introduction</a>
+<div class="k saw">أَثْلَاثُ القُرْآنِ</div><h2 data-t>Les trois tiers du Coran</h2><p class="sub" data-t>L'unicité d'Allah &#xFDFF;, les récits des peuples d'avant nous, et les règles.</p>
+<a class="startb" id="startb" href="#ep-intro" data-t>✦ Commencer par l'introduction</a>
 <div class="tiers" id="tiers"></div>
-<p class="eleg"><span><i class="lg n"></i>Nouveau</span><span><i class="lg s"></i>Consulté</span><span><i class="lg d"></i>Terminé (quiz complété)</span><span><i class="lg o"></i>Bientôt disponible</span></p><p class="cnt" id="cntx"></p>
-<div class="links"><a href="https://itqan4all.com/coran/" target="_blank" rel="noopener">Le Noble Coran (114 sourates)</a><a href="https://itqan4all.com/sira/" target="_blank" rel="noopener">La sîra <span class="saw">ﷺ</span></a><a href="https://play.google.com/apps/testing/app.itqane.faraid" target="_blank" rel="noopener">L'application Itqân al-Farâ'id</a><button type="button" id="mintro">Revoir l'entrée</button></div>
+<p class="eleg"><span><i class="lg n"></i><b data-t style="font-weight:inherit">Nouveau</b></span><span><i class="lg s"></i><b data-t style="font-weight:inherit">Consulté</b></span><span><i class="lg d"></i><b data-t style="font-weight:inherit">Terminé (quiz complété)</b></span><span><i class="lg o"></i><b data-t style="font-weight:inherit">Bientôt disponible</b></span></p><p class="cnt" id="cntx"></p>
+<div class="links"><a href="https://itqan4all.com/coran/" target="_blank" rel="noopener" data-t>Le Noble Coran (114 sourates)</a><a href="https://itqan4all.com/sira/" target="_blank" rel="noopener" data-t>La sîra <span class="saw">ﷺ</span></a><a href="https://play.google.com/apps/testing/app.itqane.faraid" target="_blank" rel="noopener" data-t>L'application Itqân al-Farâ'id</a><button type="button" id="mintro" data-t>Revoir l'entrée</button></div>
 </div></div>
-<div id="intro"><div><div class="k saw">أَثْلَاثُ القُرْآنِ</div><h2>Les trois tiers du Coran</h2><p>« Qul huwa Llâhu ahad équivaut au tiers du Coran. » Les savants l'expliquent ainsi : le Coran parle de l'unicité d'Allah &#xFDFF;, des récits des peuples anciens et des règles. Entrez dans chacun de ces trois tiers, sujet par sujet, histoire par histoire.</p><button id="go" type="button">Entrer</button></div></div>
-<script src="data.js"></script>
+<div id="intro"><div><div class="k saw">أَثْلَاثُ القُرْآنِ</div><h2 data-t>Les trois tiers du Coran</h2><p data-t>« Qul huwa Llâhu ahad équivaut au tiers du Coran. » Les savants l'expliquent ainsi : le Coran parle de l'unicité d'Allah &#xFDFF;, des récits des peuples anciens et des règles. Entrez dans chacun de ces trois tiers, sujet par sujet, histoire par histoire.</p><button id="go" type="button" data-t>Entrer</button></div></div>
+<script>window.I4A_LANGS=['fr','ar','en','de','es','pt','nl','ru','tr','id','ms','ur','fa','bn','kk','ja','zh','mn','my','sw','ha','so','om','yo','wo','ff','bm','ce'];</script>
+<script>(function(){var l='fr';try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('itqan_lang')||'fr'}catch(e){}if(I4A_LANGS.indexOf(l)<0)l='fr';window.LG=l;var h=document.documentElement;h.lang=l;if(/^(ar|ur|fa)$/.test(l))h.dir='rtl';document.write('<script src="data'+(l==='fr'?'':'-'+l)+'.js"><\/script>')})();</script>
 <script>
 {
 const $=id=>document.getElementById(id);
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])).replace(/[\uFD40-\uFD4F\uFDFA\uFDFF]/g,c=>`<span class="saw">${c}</span>`);
+const QO=LG==='fr'?'« ':LG==='ja'||LG==='zh'?'「':'“',QC=LG==='fr'?' »':LG==='ja'||LG==='zh'?'」':'”';
+const T=x=>(D.ui&&D.ui[x])||x;
+document.querySelectorAll('[data-t]').forEach(e=>{const k=e.textContent.trim();const v=T(k);if(v!==k)e.innerHTML=E(v)});document.querySelectorAll('[aria-label]').forEach(e=>e.setAttribute('aria-label',T(e.getAttribute('aria-label'))));if(D.ui&&D.ui['Les trois tiers du Coran'])document.title=D.ui['Les trois tiers du Coran'];
 const AD=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const CORAN='https://itqan4all.com/coran/',SIRA='https://itqan4all.com/sira/';
 let S=[],cur=0,EP='',opened=false,menuOn=false,autoT=null;
@@ -279,14 +285,14 @@ function setBg(id){const src='img/'+id+'.webp';want=src;const im=back.querySelec
  im.onload=go;im.src=src;if(im.complete&&im.naturalWidth)go()}
 function verses(refs){return (refs||[]).map(r=>{const m=/^(\d+):(\d+)(?:-(\d+))?/.exec(r);const s=+m[1],a=+m[2],b=+(m[3]||a);const ar=[],tr=[];
  for(let i=a;i<=b;i++){const x=D.v[s+':'+i];if(!x)continue;ar.push(x[0]+' '+AD(i));tr.push(x[1])}
- return `<div class="v"><p class="q">${E(ar.join(' '))}</p><p class="tr">« ${E(tr.join(' '))} » <span class="ref">(${E(D.sn[s][1])}, ${E(r)})</span></p></div>`}).join('')}
+ return `<div class="v"><p class="q">﴿${E(ar.join(' '))}﴾</p>${LG==='ar'?'<p class="tr"><span':`<p class="tr">${QO}${E(tr.join(' '))}${QC} <span`} class="ref">(${E(D.sn[s][D.snl||1])}, ${E(r)})</span></p></div>`}).join('')}
 const paras=a=>(a||[]).map(p=>`<p>${E(p)}</p>`).join('');
 const refs=a=>a&&a.length?`<div class="src">${a.map(x=>`<p>${E(x)}</p>`).join('')}</div>`:'';
-const FRISE=['Âdam ﵇','Nûh ﵇','Hûd ﵇ · \'Âd','Sâlih ﵇ · Thamûd','Ibrâhîm ﵇','Lût ﵇','Yûsuf ﵇','Shu\'ayb ﵇ · Madyan','Mûsâ ﵇ · Pharaon','Dâwûd ﵇','Sulaymân ﵇','\'Îsâ ﵇','Muhammad ﷺ'];
-const vb=v=>`<div class="v"><p class="q">${E(v.ar.map((t,i)=>t+' '+AD(v.a0+i)).join(' '))}</p><p class="tr">« ${E(v.fr)} » <span class="ref">(${E(v.sn)}, ${E(v.ref)})</span></p></div>`;
+const FRISE=(D.frise||['Âdam ﵇','Nûh ﵇','Hûd ﵇ · \'Âd','Sâlih ﵇ · Thamûd','Ibrâhîm ﵇','Lût ﵇','Yûsuf ﵇','Shu\'ayb ﵇ · Madyan','Mûsâ ﵇ · Pharaon','Dâwûd ﵇','Sulaymân ﵇','\'Îsâ ﵇','Muhammad ﷺ']);
+const vb=v=>`<div class="v"><p class="q">﴿${E(v.ar.map((t,i)=>t+' '+AD(v.a0+i)).join(' '))}﴾</p>${LG==='ar'||!v.fr?'<p class="tr"><span':`<p class="tr">${QO}${E(v.fr)}${QC} <span`} class="ref">(${E(v.sn)}, ${E(v.ref)})</span></p></div>`;
 const hb=x=>`<div class="hd"><p>${E(x.t)}</p><small>${x.who?E(x.who)+' · ':''}${E(x.src)}</small></div>`;
 function sceneHtml(sc){let h=`<h2>${E(sc.t)}</h2>`;if(sc.ghayb)h+=`<p class="ghayb">${E(sc.ghayb)}</p>`;
- if(sc.kind==='time')h+=`<div class="frise">${FRISE.map((x,k)=>(k?'<em>›</em>':'')+`<b class="${k===(sc.on??2)?'on':''}">${E(x)}</b>`).join('')}</div><p class="fcap">${E(sc.fcap||"Ordre relatif d'après le Coran et la Sunna, sans échelle de temps.")}</p>`;
+ if(sc.kind==='time')h+=`<div class="frise">${FRISE.map((x,k)=>(k?'<em>›</em>':'')+`<b class="${k===(sc.on??2)?'on':''}">${E(x)}</b>`).join('')}</div><p class="fcap">${E(sc.fcap||T("Ordre relatif d'après le Coran et la Sunna, sans échelle de temps."))}</p>`;
  h+=paras(sc.p);
  if(sc.videos)h+=`<div class="btnrow">${sc.videos.map(v=>/^https:\/\/www\.youtube\.com\//.test(v[0])?`<a href="${E(v[0])}" target="_blank" rel="noopener">▶ ${E(v[1])}</a>`:'').join('')}</div>`;
  if(sc.vo)h+=sc.vo.map(vb).join('');
@@ -294,22 +300,22 @@ function sceneHtml(sc){let h=`<h2>${E(sc.t)}</h2>`;if(sc.ghayb)h+=`<p class="gha
  if(sc.items)h+=sc.items.map(it=>`<h3>${E(it.h)}</h3><p>${E(it.p)}</p>${(it.v||[]).map(vb).join('')}${(it.hd||[]).map(hb).join('')}`).join('');
  if(sc.dua)h+=`<p class="dua">${E(sc.dua)}</p>`;
  h+=verses(sc.v);
- if(sc.kind==='sure')h+=`<div class="sure"><h3 class="k1">✓ Ce qui est sûr (Coran et Sunna)</h3><ul>${sc.sure.map(x=>`<li>${E(x)}</li>`).join('')}</ul><h3 class="k2">? Ce qu'on ne sait pas avec certitude</h3><ul>${sc.doubt.map(x=>`<li>${E(x)}</li>`).join('')}</ul><h3 class="k3">✗ Ce qu'on écarte</h3><ul>${sc.rej.map(x=>`<li>${E(x)}</li>`).join('')}</ul></div>`;
+ if(sc.kind==='sure')h+=`<div class="sure"><h3 class="k1">${E(T("✓ Ce qui est sûr (Coran et Sunna)"))}</h3><ul>${sc.sure.map(x=>`<li>${E(x)}</li>`).join('')}</ul><h3 class="k2">${E(T("? Ce qu'on ne sait pas avec certitude"))}</h3><ul>${sc.doubt.map(x=>`<li>${E(x)}</li>`).join('')}</ul><h3 class="k3">${E(T("✗ Ce qu'on écarte"))}</h3><ul>${sc.rej.map(x=>`<li>${E(x)}</li>`).join('')}</ul></div>`;
  if(sc.lessons)h+=`<div class="les">${sc.lessons.map(l=>`<div><b>${E(l[0])}</b><p>${E(l[1])}</p></div>`).join('')}</div>`;
  if(sc.kind==='quiz')h+=sc.q.map((x,k)=>`<div class="qz"><p><b>${k+1}. ${E(x.q)}</b></p><div class="qc" data-ok="${x.a}">${x.o.map((o,j)=>`<button type="button" data-j="${j}">${E(o)}</button>`).join('')}</div><p class="ex" hidden>${E(x.e)}</p></div>`).join('')+'<p class="score"></p>';
  if(sc.kind==='nextch'){const L=[];D.tiers.forEach(t=>t.groups.forEach(g=>g.items.forEach(i=>L.push([t.id,i]))));const k=L.findIndex(x=>x[1].id===EP);const nx=k>=0?L.slice(k+1).concat(L.slice(0,k)).find(x=>x[0]===L[k][0]):null;
-  if(nx)h+=`<div class="btnrow">${nx[1].ready?`<a href="#ep-${nx[1].id}">Chapitre suivant : ${E(nx[1].t)}</a>`:`<a class="off" aria-disabled="true">${E(nx[1].t)} · bientôt disponible</a>`}</div>`}
- if(sc.kind==='nextch')h+=`<div class="btnrow"><a href="https://play.google.com/apps/testing/app.itqane.faraid" target="_blank" rel="noopener">L'application Itqân al-Farâ'id</a><button type="button" data-menu>Les trois tiers</button><a href="${CORAN}" target="_blank" rel="noopener">Le Noble Coran</a></div>`;
- if(sc.kind==='endintro')h+=`<div class="btnrow"><a href="#ep-ad">Lire le modèle : 'Âd et Hûd ﵇</a><button type="button" data-menu>Les trois tiers</button></div>`;
+  if(nx)h+=`<div class="btnrow">${nx[1].ready?`<a href="#ep-${nx[1].id}">${E(T("Chapitre suivant :"))} ${E(nx[1].t)}</a>`:`<a class="off" aria-disabled="true">${E(nx[1].t)} · ${E(T("bientôt disponible"))}</a>`}</div>`}
+ if(sc.kind==='nextch')h+=`<div class="btnrow"><a href="https://play.google.com/apps/testing/app.itqane.faraid" target="_blank" rel="noopener">${E(T("L'application Itqân al-Farâ'id"))}</a><button type="button" data-menu>${E(T("Les trois tiers"))}</button><a href="${CORAN}" target="_blank" rel="noopener">${E(T("Le Noble Coran"))}</a></div>`;
+ if(sc.kind==='endintro')h+=`<div class="btnrow"><a href="#ep-ad">${E(T("Lire le modèle : 'Âd et Hûd ﵇"))}</a><button type="button" data-menu>${E(T("Les trois tiers"))}</button></div>`;
  return h+refs(sc.src)}
 function show(k,auto){clearTimeout(autoT);closeScroll();cur=Math.max(0,Math.min(S.length-1,k));const s=S[cur];setBg(s.img);
  const ep=D.ep[EP],cap=$('cap');cap.classList.add('hide');setTimeout(()=>{
-  $('cnt').innerHTML=`<b>${E(EP==='intro'?'Introduction':ep.tier||'Le tiers des récits')}</b> ${cur+1} / ${S.length}`;
+  $('cnt').innerHTML=`<b>${E(EP==='intro'?T('Introduction'):ep.tier||T('Le tiers des récits'))}</b> ${cur+1} / ${S.length}`;
   $('carn').textContent=cur?'':(ep.ar||'أَثْلَاثُ القُرْآنِ');$('stitle').innerHTML=E(cur?s.t:ep.t);
   if(!opened)cap.classList.remove('hide')},700);
  $('ttl').innerHTML=E(ep.t);
- $('txt').innerHTML=sceneHtml(s)+`<div class="pnav">${cur?`<button type="button" data-nav="-1">‹ Précédent</button>`:''}${cur<S.length-1?`<button type="button" data-nav="1">Suivant ›</button>`:''}</div><nav class="toc">${S.map((x,j)=>`<button type="button" data-go="${j}"${j===cur?' aria-current="true"':''}>${E(x.t)}</button>`).join('')}</nav>`;
- $('txt').scrollTop=0;$('lbl').textContent=cur?s.t:'Ouvrir le parchemin';
+ $('txt').innerHTML=sceneHtml(s)+`<div class="pnav">${cur?`<button type="button" data-nav="-1">${E(T("‹ Précédent"))}</button>`:''}${cur<S.length-1?`<button type="button" data-nav="1">${E(T("Suivant ›"))}</button>`:''}</div><nav class="toc">${S.map((x,j)=>`<button type="button" data-go="${j}"${j===cur?' aria-current="true"':''}>${E(x.t)}</button>`).join('')}</nav>`;
+ $('txt').scrollTop=0;$('lbl').textContent=cur?s.t:T('Ouvrir le parchemin');
  $('dots').innerHTML=S.map((_,j)=>`<i data-k="${j}" class="${j===cur?'on':''}"></i>`).join('');
  $('prev').style.visibility=cur?'visible':'hidden';$('next').style.visibility=cur<S.length-1?'visible':'hidden';
  if(auto){const k0=cur;autoT=setTimeout(()=>{if(cur===k0&&!menuOn)openScroll()},3200)}
@@ -330,7 +336,7 @@ $('txt').addEventListener('click',e=>{
  if(e.target.closest('[data-menu]')){openMenu();return}
  if(e.target.closest('a.off')){e.preventDefault();return}
  const qb=e.target.closest('.qc button');if(qb){const box=qb.parentElement;if(box.dataset.done)return;box.dataset.done=qb.dataset.j;for(const x of box.children){x.classList.add(x.dataset.j===box.dataset.ok?'ok':'ko');if(x===qb)x.classList.add('pick')}box.nextElementSibling.hidden=false;
-  const qs=[...$('txt').querySelectorAll('.qc')],d=qs.filter(x=>x.dataset.done);if(d.length===qs.length){const sc=d.filter(x=>x.dataset.done===x.dataset.ok).length+'/'+qs.length;$('txt').querySelector('.score').textContent='Score : '+sc.replace('/',' / ');mark(EP,{d:1,q:sc})}}});
+  const qs=[...$('txt').querySelectorAll('.qc')],d=qs.filter(x=>x.dataset.done);if(d.length===qs.length){const sc=d.filter(x=>x.dataset.done===x.dataset.ok).length+'/'+qs.length;$('txt').querySelector('.score').textContent=T('Score :')+' '+sc.replace('/',' / ');mark(EP,{d:1,q:sc})}}});
 addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;$('stage').style.transform=`translate(${-x*14}px,${-y*10}px)`});
 (function(){const c=$('dust'),g=c.getContext('2d');let W,H,P=[];const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight};rs();addEventListener('resize',rs);
  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
@@ -341,21 +347,21 @@ let PG={};try{PG=JSON.parse(localStorage.getItem('tiers_prog')||'{}')}catch(e){}
 const savePG=()=>{try{localStorage.setItem('tiers_prog',JSON.stringify(PG))}catch(e){}};
 const mark=(id,o)=>{PG[id]=Object.assign(PG[id]||{},o);savePG()};
 function drawTiers(){let nAll=0,nOk=0;
- $('tiers').innerHTML=D.tiers.map(T=>`<section class="tier t-${T.id}"><div class="hd" style="background-image:url(th/${T.img}.webp)"><div><span class="ar">${E(T.ar)}</span><h3>${E(T.t)}</h3></div></div><div class="bd"><p>${E(T.d)}</p>${(T.videos||[]).filter(v=>/^https:\/\/www\.youtube\.com\//.test(v[0])).map(v=>`<a class="tvid" href="${E(v[0])}" target="_blank" rel="noopener">▶ ${E(v[1])}</a>`).join('')}${T.groups.map(G=>`<h4>${E(G.g)}</h4>${G.items.map(it=>{nAll++;if(it.ready)nOk++;
+ $('tiers').innerHTML=D.tiers.map(TR=>`<section class="tier t-${TR.id}"><div class="hd" style="background-image:url(th/${TR.img}.webp)"><div><span class="ar">${E(TR.ar)}</span><h3>${E(TR.t)}</h3></div></div><div class="bd"><p>${E(TR.d)}</p>${(TR.videos||[]).filter(v=>/^https:\/\/www\.youtube\.com\//.test(v[0])).map(v=>`<a class="tvid" href="${E(v[0])}" target="_blank" rel="noopener">▶ ${E(v[1])}</a>`).join('')}${TR.groups.map(G=>`<h4>${E(G.g)}</h4>${G.items.map(it=>{nAll++;if(it.ready)nOk++;
  const th=it.img?`<i style="background-image:url(th/${it.img}.webp)"></i>`:'<i class="new"></i>';
- if(!it.ready)return `<div class="it off" aria-disabled="true">${th}<span>${E(it.t)}</span><small>Bientôt disponible</small></div>`;
- const g=PG[it.id]||{},st=g.d?'done':g.s?'seen':'ok',lb=g.d?('Terminé ✓'+(g.q?' · quiz '+g.q:'')):g.s?'Consulté':'Lire';
+ if(!it.ready)return `<div class="it off" aria-disabled="true">${th}<span>${E(it.t)}</span><small>${E(T("Bientôt disponible"))}</small></div>`;
+ const g=PG[it.id]||{},st=g.d?'done':g.s?'seen':'ok',lb=g.d?(T('Terminé ✓')+(g.q?' · '+T('quiz')+' '+g.q:'')):g.s?T('Consulté'):T('Lire');
  return `<a class="it ok ${st}" href="#ep-${it.id}">${th}<span>${E(it.t)}</span><small>${E(lb)}</small></a>`}).join('')}`).join('')}</div></section>`).join('');
- const pi=PG.intro||{};$('startb').innerHTML=pi.d?'✓ Introduction lue · la relire':pi.s?'↻ Reprendre l\'introduction':'✦ Commencer par l\'introduction';$('startb').className='startb'+(pi.d?' done':'');
- $('cntx').textContent=`${nOk} chapitre${nOk>1?'s':''} disponible${nOk>1?'s':''} sur ${nAll} prévus. Les autres arrivent bientôt, in shâ' Allâh.`}
+ const pi=PG.intro||{};$('startb').innerHTML=E(pi.d?T('✓ Introduction lue · la relire'):pi.s?T('↻ Reprendre l\'introduction'):T('✦ Commencer par l\'introduction'));$('startb').className='startb'+(pi.d?' done':'');
+ $('cntx').textContent=(nOk<nAll?T('{n} chapitres disponibles sur {m} prévus. Les autres arrivent bientôt, in shâ\' Allâh.'):T('{n} chapitres, tous disponibles.')).replace('{n}',nOk).replace('{m}',nAll)}
 drawTiers();
 function openMenu(){drawTiers();menuOn=true;document.body.classList.add('mopen');closeScroll();$('menu').classList.add('on');$('mx').style.display=S.length?'':'none';if(!S.length)setBg('kursi');$('ttl').textContent=''}
 function closeMenu(){menuOn=false;document.body.classList.remove('mopen');$('menu').classList.remove('on')}
 $('chbtn').onclick=openMenu;$('mx').onclick=()=>{if(S.length){closeMenu();$('ttl').innerHTML=E(D.ep[EP].t)}};
 $('mintro').onclick=()=>{closeMenu();$('intro').classList.remove('gone');setBg('unicite')};
 addEventListener('keydown',e=>{if(menuOn&&e.key==='Escape'&&S.length){e.stopImmediatePropagation();closeMenu()}},true);
-async function openEp(id,k){if(!D.ep[id]){try{const r=await fetch('ch/'+id+'.json');if(!r.ok)throw 0;D.ep[id]=await r.json()}catch(e){return openMenu()}}EP=id;S=D.ep[id].scenes.slice();
- if(id==='intro')S.push({t:'Et maintenant',img:'kursi',kind:'endintro',p:['Le premier chapitre préparé est l\'histoire de \'Âd et de Hûd ﵇ : elle sert de modèle pour toutes les autres. Les chapitres grisés du sommaire arriveront bientôt.']});
+async function openEp(id,k){if(!D.ep[id]){try{if((D.chl||[]).indexOf(id)>=0){if(!window.CHL){const r=await fetch('chl-'+LG+'.json');if(!r.ok)throw 0;window.CHL=await r.json()}D.ep[id]=CHL[id];if(!D.ep[id])throw 0}else{const r=await fetch('ch/'+id+'.json');if(!r.ok)throw 0;D.ep[id]=await r.json()}}catch(e){return openMenu()}}EP=id;S=D.ep[id].scenes.slice();
+ if(id==='intro')S.push({t:T('Et maintenant'),img:'kursi',kind:'endintro',p:[T('Commencez par l\'histoire de \'Âd et de Hûd ﵇ : elle sert de modèle pour toutes les autres. Ensuite, choisissez librement un chapitre dans le sommaire.')]});
  mark(id,{s:1});closeMenu();show(k||0,true)}
 function route(){const m=/^#ep-([\w-]+)$/.exec(location.hash);if(m)openEp(m[1]);else openMenu()}
 addEventListener('hashchange',()=>{if($('intro').classList.contains('gone'))route()});
